@@ -58,7 +58,7 @@ nav .btn{min-height:40px;padding:0 18px;font-size:13px}
 /* hero */
 .hero{position:relative;height:100svh;min-height:600px;overflow:hidden}
 .hero img{position:absolute;inset:-4% 0 0;width:100%;height:108%;object-fit:cover;object-position:58% 35%;will-change:transform}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,8,5,.88) 0%,rgba(12,8,5,.55) 38%,rgba(12,8,5,.1) 70%),linear-gradient(180deg,rgba(12,8,5,.5) 0%,transparent 22%,transparent 55%,#000 100%)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,8,5,.88) 0%,rgba(12,8,5,.55) 38%,rgba(12,8,5,.1) 70%),linear-gradient(180deg,rgba(12,8,5,.5) 0%,transparent 22%,transparent 45%,#000 90%)}
 .hero .night{position:absolute;inset:0;background:#000;opacity:0}
 .hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(56px,10vh,110px)}
 .kicker{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mute);margin-bottom:22px}
@@ -344,21 +344,21 @@ function frame(){
   const hp=cl(y/hero.offsetHeight);
   heroImg.style.transform=`translateY(${hp*12}%) scale(${1.02+hp*.08})`;
   night.style.opacity=hp*.9;
-  const r=pour.getBoundingClientRect(),p=cl(-r.top/(r.height-H));
-  vid.style.setProperty("--r",(22+78*ease(cl(p/.3)))+"%");
-  const t=28*cl(p/.6);
+  const r=pour.getBoundingClientRect(),p=cl((H-r.top)/r.height),stuck=cl(-r.top/(r.height-H));
+  vid.style.setProperty("--r",(14+86*ease(cl(p/.4)))+"%");
+  const t=28*cl((p-.12)/.56);
   tm.textContent=t.toFixed(1);
   bar.style.width=(t/28*100)+"%";
   yl.textContent=Math.round(36*cl((t-6)/21.5));
   ph.forEach((e,i)=>e.classList.toggle("on",i===(t<6?0:t<27.9?1:2)));
-  bn.textContent="≈"+Math.round(140*ease(cl(p/.2)));
-  const show=p>.015&&p<.74;
+  bn.textContent="≈"+Math.round(140*ease(cl((p-.12)/.2)));
+  const show=r.top<H*.15&&p<.76;
   pl.classList.toggle("on",show);pr.classList.toggle("on",show);
-  const fill=ease(cl((p-.62)/.32))*1.06,surface=H-fill*H;
+  const fill=ease(cl((p-.68)/.27))*1.06,surface=H-fill*H;
   liquid.style.height=fill*H+"px";liquid.style.visibility=fill>0?"visible":"hidden";
   const vr=vid.getBoundingClientRect();
   ring.style.left=(vr.left+vr.width*.485)+"px";ring.style.top=surface+"px";ring.style.display=fill>0.01&&fill<1?"block":"none";
-  fin.classList.toggle("on",p>.88);
+  fin.classList.toggle("on",p>.92);
 }
 const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!rm)video.play().catch(()=>{});else video.pause()}),{threshold:0});
